@@ -1,0 +1,117 @@
+rules_version = '2';
+
+// Firebase Storage Security Rules for NexusPro Admin Panel
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if file is an image
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    // Helper function to check file size (max 5MB)
+    function isValidSize() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+    
+    // Allow authenticated users to read all files
+    match /{allPaths=**} {
+      allow read: if true; // Public read access for website display
+    }
+    
+    // Homepage images - only authenticated admins can write
+    match /homepage/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    // About page images
+    match /about/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    // Services images
+    match /services/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    // Products images
+    match /products/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    // Gallery images
+    match /gallery/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    // Contact images
+    match /contact/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    // Bedroom, Living Room, etc. content images
+    match /bedroom/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    match /living-room/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    match /dining-room/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    match /kids-room/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    match /office-space/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    match /decorative-units/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    match /deep-cleaning/{allPaths=**} {
+      allow write: if isAuthenticated() 
+                   && isImage() 
+                   && isValidSize();
+    }
+    
+    // Deny all other paths by default
+    match /{document=**} {
+      allow write: if false;
+    }
+  }
+}
